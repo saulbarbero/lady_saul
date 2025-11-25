@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>Mi Blog de Viajes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous"
+    />
+
+    <!-- Estilos propios -->
+    <style>
+        :root {
+            --accent: #0d6efd;
+            --accent-soft: #e7f1ff;
+            --bg-page: #f4f6fb;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: var(--bg-page);
+        }
+
+        /* Navbar */
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+        }
+
+        /* Hero */
+        .hero-section {
+            background: radial-gradient(circle at top left, var(--accent-soft), #ffffff 50%, #f8fafc 100%);
+        }
+
+        .hero-badge {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        /* Cards de posts */
+        .blog-card {
+            border: none;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            background-color: #ffffff;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.13);
+        }
+
+        .blog-thumb {
+            height: 190px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .thumb-santa {
+            /* Puedes cambiar estas imágenes por fotos reales */
+            background-image: url("https://images.pexels.com/photos/3738361/pexels-photo-3738361.jpeg?auto=compress&cs=tinysrgb&w=1200");
+        }
+
+        .thumb-irtra {
+            background-image: url("https://images.pexels.com/photos/1769823/pexels-photo-1769823.jpeg?auto=compress&cs=tinysrgb&w=1200");
+        }
+
+        .thumb-antigua {
+            background-image: url("https://images.pexels.com/photos/1059078/pexels-photo-1059078.jpeg?auto=compress&cs=tinysrgb&w=1200");
+        }
+
+        .post-meta {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .category-pill {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            background-color: var(--accent-soft);
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        /* Sidebar */
+        .sidebar-card {
+            border-radius: 1rem;
+            border: none;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        .tag-badge {
+            font-size: 0.8rem;
+            border-radius: 999px;
+            background-color: #e2e8f0;
+            margin: 0.15rem;
+            display: inline-block;
+        }
+
+        /* Footer */
+        footer {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Break</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="index.html">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="santa-teresita.html">Santa Teresita</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="irtra-petapa-airbnb.html">IRTRA Petapa + Airbnb</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="antigua-airbnb.html">Antigua + Airbnb</a>
+                </li>
+            </ul>
+            <a href="#newsletter" class="btn btn-primary ms-lg-3 mt-2 mt-lg-0">
+                Suscríbete
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero-section py-5 mb-4">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="hero-badge text-primary fw-semibold">Escapadas en Guatemala</span>
+                <h1 class="display-5 fw-bold mt-2">
+                    Tres ideas de fin de semana: spa, parque temático y ciudad colonial ✈️
+                </h1>
+                <p class="lead text-muted mt-3">
+                    Santa Teresita Hotel & Spa, IRTRA Petapa con Airbnb en ciudad
+                    y una noche en Antigua: tres planes simples para desconectarte.
+                </p>
+                <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
+                    <a href="#planes" class="btn btn-primary btn-lg">
+                        Ver los 3 planes
+                    </a>
+                    <a href="santa-teresita.html" class="btn btn-outline-secondary btn-lg">
+                        Santa Teresita detalle
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contenido principal -->
+<main class="pb-5" id="planes">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Posts -->
+            <div class="col-lg-8">
+                <!-- Card 1: Santa Teresita -->
+                <article class="mb-4">
+                    <div class="card blog-card">
+                        <div class="blog-thumb thumb-santa"></div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="category-pill">Spa & Relax</span>
+                                <span class="post-meta">Amatitlán • 4 min de lectura</span>
+                            </div>
+                            <h2 class="h4 card-title">
+                                Santa Teresita Hotel & Spa: termales, hospedaje y sauna para dos
+                            </h2>
+                            <p class="card-text text-muted">
+                                Paquetes con hospedaje en Kawilal Hotel o habitaciones tipo hábitat,
+                                incluyen desayunos, sauna de 60 minutos, piscinas familiares y acceso a jacuzzi.
+                            </p>
+                            <a href="santa-teresita.html" class="btn btn-sm btn-primary">
+                                Ver detalles y pros / contras
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: IRTRA Petapa + Airbnb -->
+                <article class="mb-4">
+                    <div class="card blog-card">
+                        <div class="blog-thumb thumb-irtra"></div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="category-pill">Parques y familia</span>
+                                <span class="post-meta">Ciudad de Guatemala • 3 min de lectura</span>
+                            </div>
+                            <h2 class="h4 card-title">
+                                Día en IRTRA Petapa y noche en un Airbnb en la ciudad
+                            </h2>
+                            <p class="card-text text-muted">
+                                Un plan familiar: juegos mecánicos, zoológico y show en IRTRA Petapa, 
+                                combinado con una estadía práctica en un Airbnb dentro de la ciudad.
+                            </p>
+                            <a href="irtra-petapa-airbnb.html" class="btn btn-sm btn-outline-primary">
+                                Ver itinerario y pros / contras
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: Antigua + Airbnb -->
+                <article class="mb-4">
+                    <div class="card blog-card">
+                        <div class="blog-thumb thumb-antigua"></div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="category-pill">Ciudad colonial</span>
+                                <span class="post-meta">Antigua Guatemala • 3 min de lectura</span>
+                            </div>
+                            <h2 class="h4 card-title">
+                                Escapada a Antigua con hospedaje en Airbnb dentro de la ciudad
+                            </h2>
+                            <p class="card-text text-muted">
+                                Caminatas por calles empedradas, cafés y miradores,
+                                durmiendo en un Airbnb céntrico para aprovechar al máximo la ciudad.
+                            </p>
+                            <a href="antigua-airbnb.html" class="btn btn-sm btn-outline-secondary">
+                                Ver ideas y pros / contras
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="col-lg-4">
+                <!-- Sobre mí -->
+                <section id="sobre-mi" class="mb-4">
+                    <div class="card sidebar-card">
+                        <div class="card-body">
+                            <h3 class="h6 text-uppercase text-muted mb-2">Sobre mí</h3>
+                            <p class="fw-semibold mb-1">Hola, soy tu viajero de turno 👋</p>
+                            <p class="small text-muted mb-2">
+                                Me gusta viajar ligero, combinar trabajo remoto y escapadas cortas,
+                                y compartir rutas simples que cualquiera puede seguir.
+                            </p>
+                            <p class="small text-muted mb-0">
+                                Aquí encontrarás ideas breves y directas para viajes dentro de Guatemala.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Destinos -->
+                <section id="destinos" class="mb-4">
+                    <div class="card sidebar-card">
+                        <div class="card-body">
+                            <h3 class="h6 text-uppercase text-muted mb-3">Destinos de esta guía</h3>
+                            <ul class="list-unstyled small mb-0">
+                                <li class="mb-2">• Santa Teresita Hotel & Spa</li>
+                                <li class="mb-2">• IRTRA Petapa + Airbnb en ciudad</li>
+                                <li class="mb-0">• Antigua Guatemala + Airbnb</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tags -->
+                <section id="tips" class="mb-4">
+                    <div class="card sidebar-card">
+                        <div class="card-body">
+                            <h3 class="h6 text-uppercase text-muted mb-3">Tags / Temas</h3>
+                            <div>
+                                <span class="badge tag-badge">Spa</span>
+                                <span class="badge tag-badge">Parques</span>
+                                <span class="badge tag-badge">Ciudades</span>
+                                <span class="badge tag-badge">Airbnb</span>
+                                <span class="badge tag-badge">Parejas</span>
+                                <span class="badge tag-badge">Familia</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Newsletter -->
+                <section id="newsletter">
+                    <div class="card sidebar-card">
+                        <div class="card-body">
+                            <h3 class="h6 text-uppercase text-muted mb-2">Newsletter</h3>
+                            <p class="small text-muted">
+                                Recibe una vez al mes rutas cortas, ideas y plantillas para planear tus viajes.
+                            </p>
+                            <form>
+                                <div class="mb-2">
+                                    <label class="form-label small mb-1">Correo electrónico</label>
+                                    <input type="email" class="form-control form-control-sm"
+                                           placeholder="tu@correo.com" />
+                                </div>
+                                <button type="submit" class="btn btn-sm btn-primary w-100">
+                                    Quiero suscribirme
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="py-4 border-top bg-white mt-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <p class="mb-2 mb-md-0">
+            © <span id="year"></span> Mi Blog de Viajes — Hecho con ganas de seguir viajando.
+        </p>
+        <div class="small">
+            <a href="#" class="text-decoration-none me-3">Contacto</a>
+            <a href="#" class="text-decoration-none">Instagram</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
